@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --background: #0b0b0c;
+    --foreground: #ffffff;
+    --card: rgba(20, 20, 22, 0.8);
+    --card-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.1);
+    --muted: #1a1a1b;
+    --muted-foreground: rgba(255, 255, 255, 0.4);
+    
+    /* Prism Gradients */
+    --prism-start: #00f0ff;
+    --prism-mid: #7000ff;
+    --prism-end: #ff007a;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .prism-grid {
+    background-image: 
+      linear-gradient(to right, #1a1a1b 1px, transparent 1px),
+      linear-gradient(to bottom, #1a1a1b 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .prism-gradient-bg {
+    background: linear-gradient(135deg, var(--prism-start) 0%, var(--prism-mid) 50%, var(--prism-end) 100%);
+  }
+
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+
+  .text-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+

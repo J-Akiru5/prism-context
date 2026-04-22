@@ -1,0 +1,6 @@
+{
+  "name": "Prism Context Engine",
+  "description": "An agentic memory layer that eliminates context pollution by enforcing architectural constraints and rules across AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
